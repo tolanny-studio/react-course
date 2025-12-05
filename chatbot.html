@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      const ChatInput = (props) =>{
+        
+        return (
+          <>
+            <input 
+              placeholder="Send a message to Chatbot" 
+              size="30"
+            />
+            <button>Send</button>
+          </>
+        )
+      }
+
+      const ChatMessage =({message,sender})=>{
+        //const {message,sender} = props
+        
+        return (
+          <div>
+            {sender === 'robot' && (
+              <img src="./robot.png" width="50"/>
+            )}
+            {message}
+            {sender === 'user' && (
+              <img src="./user.png" width="50"/>
+            )}
+          </div>
+        )
+      }
+
+      const App =()=>{
+        const chatMessages = [
+          {message :"Hello Chatbot" ,sender:"user", id:"Id1"},
+          {message :"Hello! How can I help you?" ,sender:"robot",id:"Id2"},
+          {message :"What is today's date" ,sender:"user" ,id:"Id3"},
+          {message :"Today is December 5" ,sender:"robot", id:"Id4"},
+          ]
+
+          const chatMessageComponent = chatMessages.map((chatMessage)=>{
+            const {message,sender,id} = chatMessage
+            return (
+              <ChatMessage 
+                message = {message} 
+                sender={sender}
+                key={id}
+              />
+            )
+            
+          })
+
+          return (
+            <>
+              <ChatInput />
+              {chatMessageComponent}
+            </>
+        )
+      }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(App());
+    </script>
+  </body>
+</html>
